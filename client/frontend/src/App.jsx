@@ -130,30 +130,32 @@ function App() {
       <main id="inicio">
         <section className="hero-section hero-editorial">
           <div className="hero-meta">
-            <span>NICOLÁS PEREIRA · SOFTWARE DEVELOPER</span>
-            <span className="hero-meta-status">
-              <span className="status-dot" aria-hidden="true" />
-              {PROFILE.location} · Disponible para oportunidades y proyectos.
-            </span>
+            <p>
+              Diseño y construyo productos digitales<br />
+              para resolver problemas reales.
+              <a href="#sobre-mi">Más sobre mí <ArrowUpRight size={13} aria-hidden="true" /></a>
+            </p>
+            <p>Software Developer<br />{PROFILE.location}</p>
           </div>
 
-          <div className="hero-editorial-stage">
-            <p className="hero-background-name" aria-hidden="true">{PROFILE.heroDisplayName}</p>
-            <HeroPortrait />
-            <div className="hero-editorial-copy">
-              <p className="hero-role-kicker">{PROFILE.role}</p>
-              <h1>{PROFILE.heroTitle[0]} <em>{PROFILE.heroTitle[1]}</em></h1>
-              <p className="hero-editorial-description">
-                {PROFILE.summary}
-              </p>
-              <div className="hero-actions">
-                <a className="button-primary" href="#contacto">
-                  Tengo un proyecto <ArrowDownRight size={16} />
-                </a>
-                <a className="text-link" href="#proyectos">
-                  Ver proyectos <ArrowDown size={16} />
-                </a>
+          <div className="hero-layout hero-editorial-layout">
+            <div className="hero-identity">
+              <h1>{PROFILE.heroDisplayName}</h1>
+              <div className="hero-lanyard-layer">
+                <HeroPortrait />
               </div>
+            </div>
+          </div>
+
+          <div className="hero-bottomline">
+            <p>Fullstack engineering<br /><span>TypeScript · Python · PostgreSQL</span></p>
+            <div className="hero-actions">
+              <a className="button-primary" href="#proyectos">
+                Explorar proyectos <ArrowDown size={16} />
+              </a>
+              <a className="text-link" href="#contacto">
+                Contactarme <ArrowUpRight size={15} />
+              </a>
             </div>
           </div>
         </section>

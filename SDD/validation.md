@@ -31,3 +31,11 @@
 - JSON-LD extraído y parseado desde `dist/index.html`: 1 `Person`, 1 `WebSite`, 4 `Service` y 9 `CreativeWork`; no declara `Organization`.
 - Preview local: HTTP 200 para `/`, `/llms.txt`, `/llms-full.txt`, `/agents.md`, `/robots.txt`, `/sitemap.xml`, `/humans.txt` y los seis `/ai/*.md`. `.md` se sirve como `text/markdown`, `.txt` como `text/plain` y XML como `text/xml`.
 - DNS externo no disponible impidió verificar las respuestas remotas, indexación y enlaces de demos/repositorios desde la red.
+
+## Revisión de DNS — 2026-12-16
+
+- El hero recuperado corresponde a la composición editorial de `3cc3763` (antecesor en la rama que luego se integró antes de `678ae60`): descripción y ubicación en las esquinas, nombre serif detrás de la credencial y línea de especialidad/acciones abajo.
+- Se confirmó que `client/frontend/src/hero-editorial.css` ya define el papel y la tinta de esa composición. Para mantener el beige/violeta del diseño original, se aplicaron los tokens presentes en el CSS legado del mismo historial: beige `#EDE3CD`, tinta `#221D26`, violeta `#6A46E5` y violeta profundo `#4F30B8`.
+- El resolver configurado (`168.63.129.16`) responde DNS `REFUSED` (RCODE 5) para `google.com`, `fonts.googleapis.com` y los dominios Vercel `portfolio-new-self-zeta.vercel.app` y `portfolio-new-lake-ten.vercel.app`; `github.com` sí resuelve. Las consultas directas a `8.8.8.8` y `1.1.1.1` también reciben `REFUSED`.
+- Esto identifica una restricción en la ruta DNS de este entorno; no demuestra que los dominios Vercel carezcan de registros ni que estén mal configurados. La captura muestra `portfolio-new-self-zeta.vercel.app`, mientras que el canonical del repositorio sigue configurado como `portfolio-new-lake-ten.vercel.app`; no se cambió el canonical sin poder validar cuál alias es oficial.
+- La petición de Google Fonts falla por la misma limitación de resolución. El sitio conserva fuentes de respaldo del sistema; la conectividad DNS de visitantes y el estado público del dominio siguen sin poder verificarse desde esta sesión.
