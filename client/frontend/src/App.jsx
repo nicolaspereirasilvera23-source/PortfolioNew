@@ -2,73 +2,17 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, MessageCircle, X } from 'lucide-react';
 import { Folder } from './components/Folder.jsx';
 import { featuredProjects, secondaryProjects } from './projects.js';
-
-const MAILTO_URL = 'mailto:nicolas.psilvera@gmail.com?subject=Contacto%20desde%20el%20portfolio';
-const GMAIL_COMPOSE_URL = 'https://mail.google.com/mail/?view=cm&fs=1&to=nicolas.psilvera%40gmail.com&su=Contacto%20desde%20el%20portfolio';
-const WHATSAPP_URL = 'https://wa.me/59897977644?text=Hola%20Nicol%C3%A1s%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20conversar.';
-const WHATSAPP_DISPLAY = '+598 97 977 644';
-const LINKEDIN_URL = 'https://www.linkedin.com/in/nicolas-psilvera';
-const GITHUB_URL = 'https://github.com/nicolaspereirasilvera23-source';
+import { APPROACH, CONTACT, EXPERIENCE, PROFILE, SERVICES, TECHNOLOGY_GROUPS } from './portfolio-content.js';
 
 const Lanyard = lazy(() => import('./components/Lanyard.jsx').then(module => ({ default: module.Lanyard })));
 const FluxLines = lazy(() => import('./components/FluxLines.jsx').then(module => ({ default: module.FluxLines })));
-
-const SERVICES = [
-  {
-    index: '01',
-    title: 'Desarrollo web',
-    description: 'Aplicaciones y sitios pensados para las necesidades de cada negocio.',
-    examples: 'Sitios institucionales · Landing pages · Plataformas · Paneles administrativos',
-  },
-  {
-    index: '02',
-    title: 'Sistemas de gestión',
-    description: 'Herramientas para organizar información y facilitar el trabajo diario.',
-    examples: 'Asistencias · Dashboards · Gestión de usuarios · Administración de información',
-  },
-  {
-    index: '03',
-    title: 'Automatización',
-    description: 'Digitalización de tareas repetitivas y procesos administrativos.',
-    examples: 'Procesamiento de documentos · Integración de APIs · Herramientas internas',
-  },
-  {
-    index: '04',
-    title: 'Backend e integraciones',
-    description: 'Servicios que conectan aplicaciones, datos y herramientas.',
-    examples: 'APIs REST · Autenticación · Servicios de terceros · Integraciones de IA',
-  },
-];
-
-const APPROACH_PILLARS = [
-  {
-    index: '01 — ENTENDER',
-    title: 'Entender el problema',
-    description: 'Comprender el contexto, las necesidades y qué se busca resolver.',
-  },
-  {
-    index: '02 — DISEÑAR',
-    title: 'Diseñar con criterio',
-    description: 'Acordar alcance, funcionalidades y estructura de la solución.',
-  },
-  {
-    index: '03 — CONSTRUIR',
-    title: 'Construir la solución',
-    description: 'Implementar e integrar las partes necesarias de forma iterativa.',
-  },
-  {
-    index: '04 — ENTREGAR',
-    title: 'Validar y entregar',
-    description: 'Probar, documentar y preparar la solución para su utilización.',
-  },
-];
 
 function ProjectFolder({ project }) {
   const [open, setOpen] = useState(false);
   const screenshots = project.images || (project.image ? [project.image] : []);
 
   return (
-    <article className={`project-entry ${open ? 'is-open' : ''}`}>
+    <article id={`project-${project.index}`} className={`project-entry ${open ? 'is-open' : ''}`}>
       <button
         className="project-trigger"
         type="button"
@@ -189,16 +133,16 @@ function App() {
             <span>NICOLÁS PEREIRA · SOFTWARE DEVELOPER</span>
             <span className="hero-meta-status">
               <span className="status-dot" aria-hidden="true" />
-              Montevideo, Uruguay · Disponible para oportunidades y proyectos.
+              {PROFILE.location} · Disponible para oportunidades y proyectos.
             </span>
           </div>
 
           <div className="hero-editorial-grid">
             <div className="hero-editorial-copy">
-              <p className="hero-role-kicker">Software Developer</p>
-              <h1>Desarrollo soluciones digitales <em>para problemas reales.</em></h1>
+              <p className="hero-role-kicker">{PROFILE.role}</p>
+              <h1>{PROFILE.heroTitle[0]} <em>{PROFILE.heroTitle[1]}</em></h1>
               <p className="hero-editorial-description">
-                Desarrollo aplicaciones web, sistemas de gestión y automatizaciones para negocios y equipos que necesitan resolver problemas concretos.
+                {PROFILE.summary}
               </p>
               <div className="hero-actions">
                 <a className="button-primary" href="#contacto">
@@ -225,7 +169,7 @@ function App() {
           </div>
           <div className="services-grid">
             {SERVICES.map(service => (
-              <article className="service-card" key={service.index}>
+              <article id={`service-${service.index}`} className="service-card" key={service.index}>
                 <span className="service-index">{service.index}</span>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
@@ -283,7 +227,7 @@ function App() {
             <p>Cada solución comienza con una necesidad. Antes de implementar, es necesario entender el problema, evaluar alternativas y definir qué tiene sentido construir.</p>
           </div>
           <div className="approach-pillars">
-            {APPROACH_PILLARS.map(pillar => (
+            {APPROACH.map(pillar => (
               <article className="approach-pillar" key={pillar.index}>
                 <span className="approach-pillar-index">{pillar.index}</span>
                 <h3>{pillar.title}</h3>
@@ -301,38 +245,16 @@ function App() {
           <div className="journey-grid">
             <h2>Experiencia<br />con los pies<br /><em>en la tierra.</em></h2>
             <div className="timeline">
-              <article>
-                <time>SEPTIEMBRE 2026 — DICIEMBRE 2026</time>
-                <div>
-                  <h3>Fullstack Developer Freelance</h3>
-                  <p className="org">Museo Ezequiel Zamora Casa Pulpería · Freelance</p>
-                  <p>Desarrollé la web pública, el panel administrativo y el backend. El equipo puede publicar artículos, cambiar imágenes y revisar métricas de visitas. React, Tailwind CSS, Go, PostgreSQL, Cloudinary y Resend.</p>
-                </div>
-              </article>
-              <article>
-                <time>JULIO 2026 — DICIEMBRE 2026</time>
-                <div>
-                  <h3>Backend Developer</h3>
-                  <p className="org">Qubik Timer · Colaboración Open Source</p>
-                  <p>NestJS y TypeScript en un equipo colaborativo. Arquitectura, Git Flow, PRs y trabajo junto a frontend, QA y DB.</p>
-                </div>
-              </article>
-              <article>
-                <time>ABRIL 2026 — PRESENTE</time>
-                <div>
-                  <h3>Software Developer</h3>
-                  <p className="org">QRLY · Proyecto propio (Álbum QR / SaaS)</p>
-                  <p>Producto propio que utilicé inicialmente para un cliente: solución digital para centralizar fotos de eventos mediante QR, desde el flujo de usuario hasta la gestión de archivos.</p>
-                </div>
-              </article>
-              <article>
-                <time>FEB 2024 — PRESENTE</time>
-                <div>
-                  <h3>Administrador / Coordinador y Soluciones Digitales</h3>
-                  <p className="org">Club Suárez Vóley · Uruguay</p>
-                  <p>Además de coordinar personas, datos y operación, desarrollé soluciones digitales para agilizar tareas manuales del club: automatización de consulta de carnés SENade, landing page y un sistema de asistencias con métricas, kanban y acceso por PIN de 4 dígitos.</p>
-                </div>
-              </article>
+              {EXPERIENCE.map(experience => (
+                <article key={experience.organization}>
+                  <time>{experience.period.toUpperCase()}</time>
+                  <div>
+                    <h3>{experience.title}</h3>
+                    <p className="org">{experience.organization} · {experience.category}</p>
+                    <p>{experience.contribution}</p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
           <div className="education-line">
@@ -346,10 +268,10 @@ function App() {
             <span>PERFIL PROFESIONAL</span>
           </div>
           <div className="manifesto-grid">
-            <p className="manifesto-title">Me interesa el momento en que una tarea cotidiana se convierte en <em>una buena solución.</em></p>
+            <p className="manifesto-title">{PROFILE.aboutLead[0]} <em>{PROFILE.aboutLead[1]}</em></p>
             <div className="manifesto-body">
-              <p>Soy desarrollador de software autodidacta en Montevideo, Uruguay, con interés en ingeniería de software, arquitectura, calidad y desarrollo full stack.</p>
-              <p>Empecé por el backend para entender qué ocurre detrás de un formulario. Antes de escribir código, dibujo la arquitectura; después construyo, documento y reviso cada decisión. He colaborado con un club deportivo, un museo, eventos y equipos de desarrollo, transformando procesos manuales en sistemas simples, mantenibles y útiles.</p>
+              <p>{PROFILE.aboutSummary}</p>
+              <p>{PROFILE.aboutPhilosophy}</p>
               <a className="arrow-link" href="#contacto">Conversar sobre una oportunidad <ArrowUpRight size={17} /></a>
             </div>
           </div>
@@ -360,9 +282,12 @@ function App() {
               <span>CONTEXTO DE PROYECTOS REALES</span>
             </div>
             <div className="stack-groups">
-              <div><span>01 / BACKEND</span><p>NestJS · Node.js · Go · Python · REST APIs</p></div>
-              <div><span>02 / FRONTEND</span><p>React · Next.js · TypeScript · Tailwind CSS · HTML & CSS</p></div>
-              <div><span>03 / DATOS & SERVICIOS</span><p>PostgreSQL · Supabase · Cloudinary · Resend · Vercel · Git</p></div>
+              {TECHNOLOGY_GROUPS.map(group => (
+                <div key={group.label}>
+                  <span>{group.label}</span>
+                  <p>{group.values.join(' · ')}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -379,13 +304,13 @@ function App() {
             <div className="contact-paths">
               <article className="contact-path-card">
                 <span className="contact-path-kicker">01 / PROYECTOS Y CLIENTES</span>
-                <h3>¿Tenés un proceso que podría funcionar mejor o una idea que necesitás desarrollar?</h3>
+                <h3>{CONTACT.clientMessage}</h3>
                 <p>Conversemos sobre una solución digital para las necesidades de tu negocio o equipo.</p>
                 <div className="contact-path-actions">
-                  <a className="button-primary" href={MAILTO_URL}>
-                    Conversemos sobre tu proyecto <ArrowUpRight size={16} />
+                  <a className="button-primary" href={CONTACT.mailto}>
+                  {CONTACT.clientCta} <ArrowUpRight size={16} />
                   </a>
-                  <a className="text-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  <a className="text-link" href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">
                     WhatsApp <ArrowUpRight size={14} />
                   </a>
                 </div>
@@ -393,13 +318,13 @@ function App() {
 
               <article className="contact-path-card">
                 <span className="contact-path-kicker">02 / OPORTUNIDADES LABORALES</span>
-                <h3>¿Buscás incorporar un desarrollador con experiencia práctica en construcción de soluciones de software?</h3>
+                <h3>{CONTACT.hiringMessage}</h3>
                 <p>Conocé mi perfil y experiencia en desarrollo de software.</p>
                 <div className="contact-path-actions">
-                  <a className="button-primary" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                    Ver mi perfil profesional <ArrowUpRight size={16} />
+                  <a className="button-primary" href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">
+                    {CONTACT.hiringCta} <ArrowUpRight size={16} />
                   </a>
-                  <a className="text-link" href={GMAIL_COMPOSE_URL} target="_blank" rel="noopener noreferrer">
+                  <a className="text-link" href={CONTACT.gmailCompose} target="_blank" rel="noopener noreferrer">
                     Escribir por Gmail <ArrowUpRight size={14} />
                   </a>
                 </div>
@@ -407,16 +332,16 @@ function App() {
             </div>
 
             <div className="contact-channels-row">
-              <a href={MAILTO_URL} aria-label="Enviar correo electrónico">
-                <Mail size={15} /> nicolas.psilvera@gmail.com
+              <a href={CONTACT.mailto} aria-label="Enviar correo electrónico">
+                <Mail size={15} /> {CONTACT.email}
               </a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Enviar mensaje por WhatsApp">
-                <MessageCircle size={15} /> {WHATSAPP_DISPLAY}
+              <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Enviar mensaje por WhatsApp">
+                <MessageCircle size={15} /> {CONTACT.whatsappDisplay}
               </a>
-              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <Github size={15} /> GitHub
               </a>
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <Linkedin size={15} /> LinkedIn
               </a>
             </div>

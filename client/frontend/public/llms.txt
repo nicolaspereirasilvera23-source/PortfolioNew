@@ -1,0 +1,46 @@
+# Nicolás Pereira Silvera
+
+> Desarrollo aplicaciones web, sistemas de gestión y automatizaciones para negocios, organizaciones y equipos.
+
+Sitio oficial: https://portfolio-new-lake-ten.vercel.app/
+Ubicación: Montevideo, Uruguay
+
+## Áreas
+
+- Ingeniería de software
+- Desarrollo backend y full stack
+- Arquitectura de aplicaciones
+- Automatización
+- Integración de inteligencia artificial
+
+## Servicios
+
+- Desarrollo web: Aplicaciones y sitios pensados para las necesidades de cada negocio.
+- Sistemas de gestión: Herramientas para organizar información y facilitar el trabajo diario.
+- Automatización: Digitalización de tareas repetitivas y procesos administrativos.
+- Backend e integraciones: Servicios que conectan aplicaciones, datos y herramientas.
+
+## Proyectos destacados
+
+- [Museo Casa Pulpería Ezequiel Zamora](https://portfolio-new-lake-ten.vercel.app/ai/projects.md#museo-casa-pulperia-ezequiel-zamora): Web pública, dashboard administrativo y backend para un museo en Venezuela.
+- [Asistencias SVC](https://portfolio-new-lake-ten.vercel.app/ai/projects.md#asistencias-svc): Sistema para registrar asistencias y organizar el trabajo del cuerpo técnico.
+- [Automatización SENADE](https://portfolio-new-lake-ten.vercel.app/ai/projects.md#automatizacion-senade): Automatiza la consulta y clasificación de carnés deportivos para dos planteles.
+- [Telegram Lead Bot](https://portfolio-new-lake-ten.vercel.app/ai/projects.md#telegram-lead-bot): Flujo automatizado para analizar y organizar información de leads desde Telegram.
+
+## Documentación
+
+- [profile.md](https://portfolio-new-lake-ten.vercel.app/ai/profile.md)
+- [services.md](https://portfolio-new-lake-ten.vercel.app/ai/services.md)
+- [projects.md](https://portfolio-new-lake-ten.vercel.app/ai/projects.md)
+- [experience.md](https://portfolio-new-lake-ten.vercel.app/ai/experience.md)
+- [stack.md](https://portfolio-new-lake-ten.vercel.app/ai/stack.md)
+- [contact.md](https://portfolio-new-lake-ten.vercel.app/ai/contact.md)
+- [Documentación completa](https://portfolio-new-lake-ten.vercel.app/llms-full.txt)
+- [Guía para agentes](https://portfolio-new-lake-ten.vercel.app/agents.md)
+
+## Contacto
+
+- Email: [nicolas.psilvera@gmail.com](mailto:nicolas.psilvera@gmail.com?subject=Contacto%20desde%20el%20portfolio)
+- LinkedIn: [Perfil profesional](https://www.linkedin.com/in/nicolas-psilvera)
+- GitHub: [Repositorios](https://github.com/nicolaspereirasilvera23-source)
+- WhatsApp: [+598 97 977 644](https://wa.me/59897977644?text=Hola%20Nicol%C3%A1s%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20conversar.)

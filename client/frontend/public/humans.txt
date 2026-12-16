@@ -1,0 +1,12 @@
+/* TEAM */
+
+Creator: Nicolás Pereira Silvera
+Role: Desarrollador de software
+Location: Montevideo, Uruguay
+Contact: nicolas.psilvera@gmail.com
+Website: https://portfolio-new-lake-ten.vercel.app/
+
+/* SITE */
+
+Language: Spanish
+Platform: React + Vite static website

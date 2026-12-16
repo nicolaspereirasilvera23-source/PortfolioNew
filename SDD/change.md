@@ -1,7 +1,7 @@
 # SDD — Portfolio de Nicolás Pereira
 **Software Design Document · Rediseño y evolución del portfolio**
 
-**Proyecto:** im-nikko-developer.vercel.app  
+**Proyecto:** portfolio-new-lake-ten.vercel.app
 **Tipo:** Portfolio profesional / captación de clientes / presentación laboral  
 **Estado:** Especificación para implementación  
 **Objetivo:** Mejorar la comunicación, presentación y conversión del portfolio sin perder su identidad visual ni su contenido de valor.

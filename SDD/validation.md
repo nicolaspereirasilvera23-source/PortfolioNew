@@ -21,3 +21,13 @@
 - El navegador registró un error de resolución DNS al solicitar Google Fonts. No se pudo confirmar la carga de las tipografías externas ni verificar demos/repositorios externos en vivo.
 - Vite advierte que el chunk lazy del Lanyard supera 500 kB minificado (534.25 kB; 139.84 kB gzip). El build termina correctamente.
 - La duración de la automatización SENADE se mantiene fuera del contenido público hasta recibir confirmación.
+
+## Descubribilidad para agentes — 2026-12-16
+
+- Dominio configurado como homepage del repositorio GitHub: `https://portfolio-new-lake-ten.vercel.app`. El estado del último deployment exitoso de GitHub apunta a una URL de preview Vercel. No fue posible resolver DNS desde este entorno; el dominio de homepage se usa como canonical configurado, pero su respuesta remota no pudo comprobarse.
+- `cd client/frontend && npm test`: 14/14 pruebas aprobadas, incluidas consistencia de archivos generados, inventario de proyectos, métricas y grafo JSON-LD.
+- `cd client/frontend && npm run build`: build estático correcto.
+- Sitemap analizado como XML válido: 11 URLs absolutas, todas con el dominio configurado.
+- JSON-LD extraído y parseado desde `dist/index.html`: 1 `Person`, 1 `WebSite`, 4 `Service` y 9 `CreativeWork`; no declara `Organization`.
+- Preview local: HTTP 200 para `/`, `/llms.txt`, `/llms-full.txt`, `/agents.md`, `/robots.txt`, `/sitemap.xml`, `/humans.txt` y los seis `/ai/*.md`. `.md` se sirve como `text/markdown`, `.txt` como `text/plain` y XML como `text/xml`.
+- DNS externo no disponible impidió verificar las respuestas remotas, indexación y enlaces de demos/repositorios desde la red.

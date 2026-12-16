@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portfolio-new-lake-ten.vercel.app/sitemap.xml
