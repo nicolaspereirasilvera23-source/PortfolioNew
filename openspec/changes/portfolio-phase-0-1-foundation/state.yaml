@@ -1,0 +1,82 @@
+change: portfolio-phase-0-1-foundation
+artifact_store: openspec
+phase: apply-pr4-complete
+updated: 2026-12-16
+
+exploration:
+  outcome: success
+  reference: openspec/changes/portfolio-phase-0-1-foundation/exploration.md
+
+preproposal:
+  schema: gentle-ai.sdd-preproposal/v1
+  revision: 2
+  exploration_outcome: success
+  exploration_reference: openspec/changes/portfolio-phase-0-1-foundation/exploration.md
+  research_request: null
+  research_classes: []
+  research_admission: not_requested
+  research_outcome: unselected
+  evidence_references:
+    openspec: null
+    engram: null
+  product_decisions: confirmed
+  proposal_ready: true
+  decisions:
+    research: skip_research
+    approach: stabilize_working_tree
+    contact_and_backend: mailto_primary_keep_backend_deleted
+    cv_link: linkedin_profile_link
+    tech_marquee: remove_marquee
+
+delivery:
+  delivery_strategy: ask-on-risk
+  chain_strategy: stacked-to-main
+  workload_decision: chained-prs
+  pr_slices:
+    - PR 1: safety backup + Phase 0 audit + PRODUCT.md + .gitignore
+    - PR 2: adopt working-tree baseline + confirmed backend/CV removals (may need size:exception or 2a/2b/2c split)
+    - PR 3: mailto primary + hero LinkedIn link
+    - PR 4: featuredRank tiers + marquee removal + tests
+    - PR 5: nav a11y + CSS single entry/cascade cleanup
+    - PR 6: mechanical dead-asset deletions (size:exception expected)
+    - PR 7: validation evidence
+
+apply:
+  progress_file: openspec/changes/portfolio-phase-0-1-foundation/apply-progress.md
+  slices:
+    pr1:
+      status: done
+      commit: d2ecb124b0817e10a93b83b8a7ed887cc91d8621
+      branch: feat/phase-0-1-foundation
+      backup_tag: backup/phase-1-wip
+      changed_lines: 184
+      attempt_settled: complete
+    pr2:
+      status: done
+      commit: 213af003f2b7dda0013d2e04e0a5a6272ef8bbe2
+      changed_lines: 1525
+      size_exception: approved
+      attempt_settled: complete
+    pr3:
+      status: done
+      commit: 326d6e7
+      changed_lines: 32
+      attempt_settled: complete
+    pr4:
+      status: done
+      commit: fb7a560
+      changed_lines: 135
+      attempt_settled: complete
+    pr5: pending
+    pr6: pending
+    pr7: pending
+
+phases:
+  explore: done
+  propose: done
+  spec: done
+  design: done
+  tasks: done
+  apply: in_progress
+  verify: pending
+  archive: pending

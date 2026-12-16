@@ -18,8 +18,8 @@ export function Folder({ project }) {
       <p className="project-detail-label">Stack utilizado</p>
       <div className="project-detail-tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
       <div className="project-detail-links">
-        {project.url && <a className="project-demo-link" href={project.url} target="_blank" rel="noreferrer">Ver demo <span aria-hidden="true">↗</span></a>}
-        {project.repo && <a className="project-repo-link" href={project.repo} target="_blank" rel="noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>}
+        {project.url && <a className="project-demo-link" href={project.url} target="_blank" rel="noopener noreferrer">Ver demo <span aria-hidden="true">↗</span></a>}
+        {project.repo && <a className="project-repo-link" href={project.repo} target="_blank" rel="noopener noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>}
         {!project.url && <span className="project-demo-unavailable">Demo pública en preparación</span>}
       </div>
     </aside>
