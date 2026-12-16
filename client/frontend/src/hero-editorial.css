@@ -226,7 +226,39 @@
   }
 
   .hero-editorial .portrait-wrap {
-    height: 260px;
-    min-height: 240px;
+    height: 200px;
+    min-height: 190px;
+    margin-bottom: -10px;
+  }
+
+  .hero-editorial-grid {
+    gap: 12px;
+  }
+
+  .hero-role-kicker {
+    margin-bottom: 12px;
+  }
+
+  .hero-editorial-copy h1 {
+    max-width: 20ch;
+    font-size: clamp(35px, 9.2vw, 44px);
+    margin-bottom: 16px;
+  }
+
+  .hero-editorial-description {
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+
+  .hero-editorial .hero-actions {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-editorial .portrait-wrap {
+    height: 170px;
+    min-height: 165px;
   }
 }

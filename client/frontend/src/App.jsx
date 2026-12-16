@@ -13,26 +13,53 @@ const GITHUB_URL = 'https://github.com/nicolaspereirasilvera23-source';
 const Lanyard = lazy(() => import('./components/Lanyard.jsx').then(module => ({ default: module.Lanyard })));
 const FluxLines = lazy(() => import('./components/FluxLines.jsx').then(module => ({ default: module.FluxLines })));
 
+const SERVICES = [
+  {
+    index: '01',
+    title: 'Desarrollo web',
+    description: 'Aplicaciones y sitios pensados para las necesidades de cada negocio.',
+    examples: 'Sitios institucionales · Landing pages · Plataformas · Paneles administrativos',
+  },
+  {
+    index: '02',
+    title: 'Sistemas de gestión',
+    description: 'Herramientas para organizar información y facilitar el trabajo diario.',
+    examples: 'Asistencias · Dashboards · Gestión de usuarios · Administración de información',
+  },
+  {
+    index: '03',
+    title: 'Automatización',
+    description: 'Digitalización de tareas repetitivas y procesos administrativos.',
+    examples: 'Procesamiento de documentos · Integración de APIs · Herramientas internas',
+  },
+  {
+    index: '04',
+    title: 'Backend e integraciones',
+    description: 'Servicios que conectan aplicaciones, datos y herramientas.',
+    examples: 'APIs REST · Autenticación · Servicios de terceros · Integraciones de IA',
+  },
+];
+
 const APPROACH_PILLARS = [
   {
     index: '01 — ENTENDER',
     title: 'Entender el problema',
-    items: ['Identificar necesidades reales.', 'Comprender el contexto operativo.', 'Definir el problema antes de elegir herramientas.', 'Establecer objetivos y alcance claro.'],
+    description: 'Comprender el contexto, las necesidades y qué se busca resolver.',
   },
   {
     index: '02 — DISEÑAR',
     title: 'Diseñar con criterio',
-    items: ['Definir estructura y arquitectura.', 'Evaluar tecnologías adecuadas.', 'Pensar en la experiencia de quien lo usa.', 'Priorizar mantenibilidad y evolución.'],
+    description: 'Acordar alcance, funcionalidades y estructura de la solución.',
   },
   {
     index: '03 — CONSTRUIR',
     title: 'Construir la solución',
-    items: ['Desarrollo frontend y backend.', 'Integraciones y automatizaciones.', 'Gestión y modelado de datos.', 'Implementación iterativa de funcionalidades.'],
+    description: 'Implementar e integrar las partes necesarias de forma iterativa.',
   },
   {
-    index: '04 — VALIDAR Y EVOLUCIONAR',
-    title: 'Validar y mejorar',
-    items: ['Testing y control de calidad.', 'Corrección de errores en uso real.', 'Despliegue a producción.', 'Mantenimiento y mejora continua.'],
+    index: '04 — ENTREGAR',
+    title: 'Validar y entregar',
+    description: 'Probar, documentar y preparar la solución para su utilización.',
   },
 ];
 
@@ -131,6 +158,7 @@ function App() {
         <nav ref={navRef} className={menuOpen ? 'nav-links nav-open' : 'nav-links'} aria-label="Navegación principal">
           {[
             ['Inicio', '#inicio'],
+            ['Servicios', '#servicios'],
             ['Proyectos', '#proyectos'],
             ['Enfoque', '#enfoque'],
             ['Trayectoria', '#trayectoria'],
@@ -168,31 +196,16 @@ function App() {
           <div className="hero-editorial-grid">
             <div className="hero-editorial-copy">
               <p className="hero-role-kicker">Software Developer</p>
-              <h1>Construyo software <em>con propósito.</em></h1>
+              <h1>Desarrollo soluciones digitales <em>para problemas reales.</em></h1>
               <p className="hero-editorial-description">
-                Desarrollo soluciones digitales entendiendo primero el problema, diseñando con criterio y construyendo productos pensados para funcionar, evolucionar y generar valor.
+                Desarrollo aplicaciones web, sistemas de gestión y automatizaciones para negocios y equipos que necesitan resolver problemas concretos.
               </p>
-              <ul className="hero-identifiers" aria-label="Áreas de enfoque">
-                <li>Software Engineering</li>
-                <li>Product Thinking</li>
-                <li>Full Stack Development</li>
-                <li>Automation</li>
-              </ul>
               <div className="hero-actions">
-                <a className="button-primary" href="#proyectos">
-                  Explorar proyectos <ArrowDown size={16} />
+                <a className="button-primary" href="#contacto">
+                  Tengo un proyecto <ArrowDownRight size={16} />
                 </a>
-                <a className="text-link" href="#contacto">
-                  Hablemos <ArrowUpRight size={15} />
-                </a>
-                <a
-                  className="text-link"
-                  href={LINKEDIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Perfil de LinkedIn de Nicolás Pereira"
-                >
-                  <Linkedin size={15} aria-hidden="true" /> LinkedIn
+                <a className="text-link" href="#proyectos">
+                  Ver proyectos <ArrowDown size={16} />
                 </a>
               </div>
             </div>
@@ -201,9 +214,30 @@ function App() {
           </div>
         </section>
 
+        <section className="services-section" id="servicios">
+          <div className="section-kicker">
+            <span>01 — SERVICIOS</span>
+            <span>SOFTWARE · PRODUCTO · AUTOMATIZACIÓN</span>
+          </div>
+          <div className="services-heading">
+            <h2>Qué puedo <em>desarrollar.</em></h2>
+            <p>Soluciones digitales para necesidades concretas de negocios, organizaciones y equipos.</p>
+          </div>
+          <div className="services-grid">
+            {SERVICES.map(service => (
+              <article className="service-card" key={service.index}>
+                <span className="service-index">{service.index}</span>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+                <span className="service-examples">{service.examples}</span>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="projects-section" id="proyectos">
           <div className="section-kicker">
-            <span>01 — PROYECTOS Y CASOS</span>
+            <span>02 — PROYECTOS Y CASOS</span>
             <span>2024 — 2026</span>
           </div>
           <div className="projects-heading">
@@ -224,24 +258,24 @@ function App() {
               </div>
             </div>
 
-            <div className="project-group is-secondary">
-              <div className="project-group-heading">
+            <details className="project-group is-secondary">
+              <summary className="project-group-heading">
                 <h3>Otros proyectos</h3>
                 <span>05 / COLABORACIONES, FREELANCE & EXPERIMENTOS</span>
-              </div>
+              </summary>
               <div className="projects-list">
                 {secondaryProjects.map(project => (
                   <ProjectFolder key={project.index} project={project} />
                 ))}
               </div>
-            </div>
+            </details>
           </div>
           <p className="projects-note">09 PROYECTOS <span>·</span> FREELANCE, AUTOMATIZACIÓN, PRODUCTO PROPIO & OPEN SOURCE</p>
         </section>
 
         <section className="approach-section" id="enfoque">
           <div className="section-kicker">
-            <span>02 — ENFOQUE DE TRABAJO</span>
+            <span>03 — ENFOQUE DE TRABAJO</span>
             <span>PRODUCT THINKING</span>
           </div>
           <div className="approach-heading">
@@ -253,9 +287,7 @@ function App() {
               <article className="approach-pillar" key={pillar.index}>
                 <span className="approach-pillar-index">{pillar.index}</span>
                 <h3>{pillar.title}</h3>
-                <ul>
-                  {pillar.items.map(item => <li key={item}>{item}</li>)}
-                </ul>
+                <p>{pillar.description}</p>
               </article>
             ))}
           </div>
@@ -263,7 +295,7 @@ function App() {
 
         <section className="journey-section" id="trayectoria">
           <div className="section-kicker">
-            <span>03 — TRAYECTORIA</span>
+            <span>04 — TRAYECTORIA</span>
             <span>APRENDER · HACER · MEJORAR</span>
           </div>
           <div className="journey-grid">
@@ -298,7 +330,7 @@ function App() {
                 <div>
                   <h3>Administrador / Coordinador y Soluciones Digitales</h3>
                   <p className="org">Club Suárez Vóley · Uruguay</p>
-                  <p>Además de coordinar personas, datos y operación, desarrollé soluciones digitales para agilizar tareas manuales del club: automatización de consulta de carnés SENade (de 5 horas a ~20 minutos), landing page y un sistema de asistencias con métricas, kanban y acceso por PIN de 4 dígitos.</p>
+                  <p>Además de coordinar personas, datos y operación, desarrollé soluciones digitales para agilizar tareas manuales del club: automatización de consulta de carnés SENade, landing page y un sistema de asistencias con métricas, kanban y acceso por PIN de 4 dígitos.</p>
                 </div>
               </article>
             </div>
@@ -307,11 +339,10 @@ function App() {
             <span>FORMACIÓN CONTINUA</span>
             <p>Backend · APIs · testing · arquitectura · TypeScript · NestJS · Python · bases de datos</p>
           </div>
-        </section>
 
-        <section className="manifesto-section" id="sobre-mi">
+        <div className="manifesto-section" id="sobre-mi">
           <div className="section-kicker">
-            <span>04 — SOBRE MÍ</span>
+            <span>05 — SOBRE MÍ</span>
             <span>PERFIL PROFESIONAL</span>
           </div>
           <div className="manifesto-grid">
@@ -334,11 +365,12 @@ function App() {
               <div><span>03 / DATOS & SERVICIOS</span><p>PostgreSQL · Supabase · Cloudinary · Resend · Vercel · Git</p></div>
             </div>
           </div>
+        </div>
         </section>
 
         <section className="contact-section" id="contacto">
           <div className="section-kicker">
-            <span>05 — CONTACTO</span>
+            <span>06 — CONTACTO</span>
             <span>MONTEVIDEO, URUGUAY</span>
           </div>
           <div className="contact-body">
@@ -347,11 +379,11 @@ function App() {
             <div className="contact-paths">
               <article className="contact-path-card">
                 <span className="contact-path-kicker">01 / PROYECTOS Y CLIENTES</span>
-                <h3>¿Tenés un proyecto en mente?</h3>
-                <p>Si necesitás desarrollar una solución digital, mejorar un proceso o llevar una idea a producción, podemos conversar.</p>
+                <h3>¿Tenés un proceso que podría funcionar mejor o una idea que necesitás desarrollar?</h3>
+                <p>Conversemos sobre una solución digital para las necesidades de tu negocio o equipo.</p>
                 <div className="contact-path-actions">
                   <a className="button-primary" href={MAILTO_URL}>
-                    Hablemos de tu proyecto <ArrowUpRight size={16} />
+                    Conversemos sobre tu proyecto <ArrowUpRight size={16} />
                   </a>
                   <a className="text-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                     WhatsApp <ArrowUpRight size={14} />
@@ -361,11 +393,11 @@ function App() {
 
               <article className="contact-path-card">
                 <span className="contact-path-kicker">02 / OPORTUNIDADES LABORALES</span>
-                <h3>¿Buscás incorporar talento?</h3>
-                <p>Estoy abierto a oportunidades junior, trainee y entry-level en desarrollo de software, tanto en Uruguay como en modalidad remota.</p>
+                <h3>¿Buscás incorporar un desarrollador con experiencia práctica en construcción de soluciones de software?</h3>
+                <p>Conocé mi perfil y experiencia en desarrollo de software.</p>
                 <div className="contact-path-actions">
                   <a className="button-primary" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                    Conocer mi perfil <ArrowUpRight size={16} />
+                    Ver mi perfil profesional <ArrowUpRight size={16} />
                   </a>
                   <a className="text-link" href={GMAIL_COMPOSE_URL} target="_blank" rel="noopener noreferrer">
                     Escribir por Gmail <ArrowUpRight size={14} />

@@ -25,33 +25,33 @@ test('las fichas mantienen demo y repositorio como enlaces distintos', () => {
     if (project.url) assert.notEqual(project.url, project.repo, project.name);
   }
   assert.equal(byName('QRLY').url, undefined);
-  assert.equal(byName('Assistance System SVC').url, undefined);
+  assert.equal(byName('Asistencias SVC').url, undefined);
 });
 test('SVC y QRLY no anuncian demos públicas mientras están en correcciones', () => {
-  for (const name of ['Assistance System SVC', 'QRLY']) {
+  for (const name of ['Asistencias SVC', 'QRLY']) {
     const project = byName(name);
     assert.match(project.status, /correcciones/i);
     assert.match(project.detail, /sin demo pública|no tiene demo pública/i);
   }
 });
-test('bot documental refleja flujo y ahorro declarado', () => {
-  const bot = byName('Bot de consulta de carnés SENade');
+test('bot documental refleja su flujo sin publicar una métrica no verificada', () => {
+  const bot = byName('Automatización SENADE');
   assert.match(bot.detail, /16 cédulas/i);
-  assert.match(bot.detail, /cinco horas.*20 minutos/i);
+  assert.doesNotMatch(bot.detail, /horas|minutos/i);
   assert.ok(bot.repo.endsWith('/validation-documentals-bot'));
 });
-test('museo incluye alcance completo y branch administrativo', () => {
-  const museum = byName('Museo Ezequiel Zamora');
-  assert.match(museum.detail, /panel y backend/i);
-  assert.match(museum.detail, /rama dashboard/i);
+test('museo incluye alcance del panel sin referencias a ramas internas', () => {
+  const museum = byName('Museo Casa Pulpería Ezequiel Zamora');
+  assert.match(museum.detail, /panel administrativo y el backend/i);
+  assert.doesNotMatch(museum.detail, /rama dashboard/i);
   assert.ok(museum.stack.includes('Go') && museum.stack.includes('Resend'));
 });
 test('los destacados derivan de featuredRank en el orden aprobado', () => {
   assert.deepEqual(featuredProjects.map(project => project.name), [
-    'Museo Ezequiel Zamora',
-    'Assistance System SVC',
-    'Bot de consulta de carnés SENade',
-    'QRLY',
+    'Museo Casa Pulpería Ezequiel Zamora',
+    'Asistencias SVC',
+    'Automatización SENADE',
+    'Telegram Lead Bot',
   ]);
   assert.deepEqual(featuredProjects.map(project => project.featuredRank), [1, 2, 3, 4]);
 });
@@ -67,12 +67,12 @@ test('los tiers preservan el orden original y los grupos 3/5/1', () => {
   assert.deepEqual(projects.map(project => project.name), [
     'Qubik Timer',
     'NEZT',
-    'Bot de consulta de carnés SENade',
-    'Museo Ezequiel Zamora',
+    'Automatización SENADE',
+    'Museo Casa Pulpería Ezequiel Zamora',
     'Suárez Vóley',
     'LS Acondicionadores',
     'Telegram Lead Bot',
-    'Assistance System SVC',
+    'Asistencias SVC',
     'QRLY',
   ]);
   assert.deepEqual(secondaryProjects.map(project => project.name), [
@@ -80,7 +80,7 @@ test('los tiers preservan el orden original y los grupos 3/5/1', () => {
     'NEZT',
     'Suárez Vóley',
     'LS Acondicionadores',
-    'Telegram Lead Bot',
+    'QRLY',
   ]);
   assert.equal(getProjectsByGroup('trabajos').length, 3);
   assert.equal(getProjectsByGroup('propios').length, 5);
