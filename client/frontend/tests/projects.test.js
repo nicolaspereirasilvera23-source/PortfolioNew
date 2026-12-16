@@ -63,6 +63,11 @@ test('los tiers cubren los nueve proyectos sin solapamientos ni duplicados', () 
   assert.equal(new Set(tierNames).size, projects.length);
   assert.ok(secondaryProjects.every(project => project.featuredRank === undefined));
 });
+test('cada destacado usa una narrativa específica del proyecto', () => {
+  assert.ok(featuredProjects.every(project => Array.isArray(project.caseStudy) && project.caseStudy.length >= 3));
+  const narratives = featuredProjects.map(project => project.caseStudy.map(section => section.label).join(' → '));
+  assert.equal(new Set(narratives).size, featuredProjects.length);
+});
 test('los tiers preservan el orden original y los grupos 3/5/1', () => {
   assert.deepEqual(projects.map(project => project.name), [
     'Qubik Timer',

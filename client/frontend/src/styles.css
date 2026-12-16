@@ -552,3 +552,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--violet);outline-off
     padding: 76px 0;
   }
 }
+
+.service-examples {
+  font: 11px/1.7 Manrope, system-ui, sans-serif;
+  color: #bdb7c4;
+}
+
+@media (max-width: 600px) {
+  .project-type {
+    font-size: 8px;
+  }
+}
