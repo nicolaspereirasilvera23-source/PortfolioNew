@@ -4,9 +4,12 @@ import './hero-editorial.css';
 import { Folder } from './components/Folder.jsx';
 import { projects } from './projects.js';
 
+const MAILTO_URL = 'mailto:nicolas.psilvera@gmail.com?subject=Contacto%20desde%20el%20portfolio';
 const GMAIL_COMPOSE_URL = 'https://mail.google.com/mail/?view=cm&fs=1&to=nicolas.psilvera%40gmail.com&su=Contacto%20desde%20el%20portfolio';
 const WHATSAPP_URL = 'https://wa.me/59897977644?text=Hola%20Nicol%C3%A1s%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20conversar.';
 const WHATSAPP_DISPLAY = '+598 97 977 644';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/nicolas-psilvera';
+const GITHUB_URL = 'https://github.com/nicolaspereirasilvera23-source';
 
 const LogoLoop = lazy(() => import('./components/LogoLoop.jsx').then(module => ({ default: module.LogoLoop })));
 const Lanyard = lazy(() => import('./components/Lanyard.jsx').then(module => ({ default: module.Lanyard })));
@@ -199,6 +202,15 @@ function App() {
                 <a className="text-link" href="#contacto">
                   Hablemos <ArrowUpRight size={15} />
                 </a>
+                <a
+                  className="text-link"
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Perfil de LinkedIn de Nicolás Pereira"
+                >
+                  <Linkedin size={15} aria-hidden="true" /> LinkedIn
+                </a>
               </div>
             </div>
 
@@ -356,10 +368,10 @@ function App() {
                 <h3>¿Tenés un proyecto en mente?</h3>
                 <p>Si necesitás desarrollar una solución digital, mejorar un proceso o llevar una idea a producción, podemos conversar.</p>
                 <div className="contact-path-actions">
-                  <a className="button-primary" href={GMAIL_COMPOSE_URL} target="_blank" rel="noreferrer">
+                  <a className="button-primary" href={MAILTO_URL}>
                     Hablemos de tu proyecto <ArrowUpRight size={16} />
                   </a>
-                  <a className="text-link" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                  <a className="text-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                     WhatsApp <ArrowUpRight size={14} />
                   </a>
                 </div>
@@ -370,10 +382,10 @@ function App() {
                 <h3>¿Buscás incorporar talento?</h3>
                 <p>Estoy abierto a oportunidades junior, trainee y entry-level en desarrollo de software, tanto en Uruguay como en modalidad remota.</p>
                 <div className="contact-path-actions">
-                  <a className="button-primary" href="https://www.linkedin.com/in/nicolas-psilvera" target="_blank" rel="noreferrer">
+                  <a className="button-primary" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
                     Conocer mi perfil <ArrowUpRight size={16} />
                   </a>
-                  <a className="text-link" href={GMAIL_COMPOSE_URL} target="_blank" rel="noreferrer">
+                  <a className="text-link" href={GMAIL_COMPOSE_URL} target="_blank" rel="noopener noreferrer">
                     Escribir por Gmail <ArrowUpRight size={14} />
                   </a>
                 </div>
@@ -381,16 +393,16 @@ function App() {
             </div>
 
             <div className="contact-channels-row">
-              <a href={GMAIL_COMPOSE_URL} target="_blank" rel="noreferrer" aria-label="Enviar correo por Gmail">
+              <a href={MAILTO_URL} aria-label="Enviar correo electrónico">
                 <Mail size={15} /> nicolas.psilvera@gmail.com
               </a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Enviar mensaje por WhatsApp">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Enviar mensaje por WhatsApp">
                 <MessageCircle size={15} /> {WHATSAPP_DISPLAY}
               </a>
-              <a href="https://github.com/nicolaspereirasilvera23-source" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <Github size={15} /> GitHub
               </a>
-              <a href="https://www.linkedin.com/in/nicolas-psilvera" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <Linkedin size={15} /> LinkedIn
               </a>
             </div>
