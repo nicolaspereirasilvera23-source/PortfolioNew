@@ -1,0 +1,63 @@
+schema: spec-driven
+
+context: |
+  Project: portfolionew — Nicolás Pereira's public Spanish-language developer portfolio.
+  Stack: React 19 + Vite 7 + Tailwind CSS v4 (JavaScript/JSX, ESM), static build deployed on Vercel.
+  Architecture: SPA in `client/frontend`; projects data in `src/projects.js`; sections in `src/App.jsx`; lazy decorative effects in `src/components/`.
+  Testing: Node built-in test runner (`node --test`) for data modules; Playwright dependency installed for future E2E.
+  Style: Dark, minimalist, editorial UI; Spanish copy in a direct, conversational voice; respects `prefers-reduced-motion`.
+
+strict_tdd: false
+
+testing:
+  strict_tdd: false
+  detected: 2026-12-15
+  projects:
+    - path: client/frontend
+      stack: React 19 + Vite 7 + Tailwind CSS v4 (JavaScript/JSX, ESM)
+      framework: node:test
+      test_command: npm test
+      working_dir: client/frontend
+      test_layers:
+        unit: true
+        integration: false
+        e2e: false
+      coverage: false
+      quality_tools:
+        linter: false
+        type_checker: false
+        formatter: false
+      build_command: npm run build
+      dev_command: npm run dev
+
+rules:
+  proposal:
+    - Read `PRODUCT.md` and `SDD/change.md` first; the SDD document is the product source of truth.
+    - Include rollback plan for risky changes.
+    - Do not introduce a backend, CMS, database, or new dependencies without explicit justification.
+  specs:
+    - Use Given/When/Then for scenarios.
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY).
+    - Keep UI copy in Spanish; keep technology and engineering artifacts in English.
+    - Never invent metrics, testimonials, clients, or responsibilities; preserve existing project links and facts.
+  design:
+    - Document architecture decisions with rationale.
+    - Preserve the existing dark, minimalist visual identity and existing reusable components.
+    - Respect responsive behavior and `prefers-reduced-motion`.
+  tasks:
+    - Group by phase, use hierarchical numbering.
+    - Keep tasks completable in one session.
+    - Each task that changes behavior includes its verification step.
+  apply:
+    guidelines:
+      - Follow existing code patterns in `client/frontend/src`.
+      - Keep content data (`src/projects.js`) separate from presentation.
+      - Run the project test command from `client/frontend` before marking tasks complete.
+    tdd: false
+    test_command: "cd client/frontend && npm test"
+  verify:
+    test_command: "cd client/frontend && npm test"
+    build_command: "cd client/frontend && npm run build"
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas.

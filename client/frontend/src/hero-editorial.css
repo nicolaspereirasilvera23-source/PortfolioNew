@@ -1,21 +1,16 @@
-:root {
-  --hero-paper: #09090d;
-  --hero-ink: #f1eee9;
-  --hero-muted: #a29ca9;
-  --hero-rule: rgba(241, 238, 233, 0.16);
-  --hero-accent: #a98bff;
-}
+/* Header and hero styles. Tokens come from styles.css; `--header-h` is defined there. */
 
 .site-header.site-header-editorial {
   width: 100%;
   max-width: none;
-  height: 82px;
+  height: var(--header-h);
+
   margin: 0;
   padding-inline: max(24px, calc((100vw - 1344px) / 2));
-  color: var(--hero-ink);
+  color: var(--paper);
   background: rgba(9, 9, 13, 0.82);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--hero-rule);
+  border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
 }
@@ -24,34 +19,34 @@
 .site-header-editorial .nav-links a,
 .site-header-editorial .header-contact,
 .site-header-editorial .menu-button {
-  color: var(--hero-ink);
+  color: var(--paper);
 }
 
 .site-header-editorial .wordmark-mark {
-  color: var(--hero-accent);
+  color: var(--violet);
   border-color: rgba(169, 139, 255, 0.55);
 }
 
 .site-header-editorial .nav-links a:hover,
 .site-header-editorial .header-contact:hover {
-  color: var(--hero-accent);
+  color: var(--violet);
 }
 
 .site-header-editorial .header-contact {
-  border-color: var(--hero-rule);
+  border-color: var(--line);
 }
 
 .hero-section.hero-editorial {
   width: 100%;
-  min-height: calc(100svh - 82px);
+  min-height: calc(100svh - var(--header-h));
   padding: 28px 0 40px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 28px;
   background: transparent;
-  color: var(--hero-ink);
-  border-bottom: 1px solid var(--hero-rule);
+  color: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
 
 .hero-editorial .hero-meta {
@@ -62,14 +57,14 @@
   gap: 16px;
   font: 11px var(--mono);
   letter-spacing: 0.08em;
-  color: var(--hero-muted);
+  color: var(--muted);
 }
 
 .hero-meta-status {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--hero-ink);
+  color: var(--paper);
 }
 
 .hero-editorial-grid {
@@ -92,12 +87,12 @@
   font: 11px var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--hero-accent);
+  color: var(--violet);
 }
 
 .hero-editorial-copy h1 {
   margin: 0 0 22px;
-  color: var(--hero-ink);
+  color: var(--paper);
   font: 400 clamp(44px, 6.2vw, 92px) / 0.96 "Instrument Serif", Georgia, serif;
   letter-spacing: -0.03em;
   max-width: 13ch;
@@ -105,7 +100,7 @@
 
 .hero-editorial-copy h1 em {
   font-style: italic;
-  color: var(--hero-accent);
+  color: var(--violet);
 }
 
 .hero-editorial-description {
@@ -127,7 +122,7 @@
 
 .hero-identifiers li {
   padding: 6px 10px;
-  border: 1px solid var(--hero-rule);
+  border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.03);
   font: 10px var(--mono);
   letter-spacing: 0.06em;
@@ -144,29 +139,29 @@
 
 .hero-editorial .button-primary {
   padding: 14px 20px;
-  color: var(--hero-paper);
-  background: var(--hero-ink);
-  border: 1px solid var(--hero-ink);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--paper);
   font-size: 13px;
   font-weight: 700;
 }
 
 .hero-editorial .button-primary:hover {
-  color: var(--hero-paper);
-  background: var(--hero-accent);
-  border-color: var(--hero-accent);
+  color: var(--ink);
+  background: var(--violet);
+  border-color: var(--violet);
 }
 
 .hero-editorial .text-link {
-  color: var(--hero-ink);
+  color: var(--paper);
   font-size: 13px;
-  border-bottom: 1px solid var(--hero-rule);
+  border-bottom: 1px solid var(--line);
   padding-bottom: 4px;
 }
 
 .hero-editorial .text-link:hover {
-  color: var(--hero-accent);
-  border-color: var(--hero-accent);
+  color: var(--violet);
+  border-color: var(--violet);
 }
 
 .hero-editorial .portrait-wrap {
@@ -187,12 +182,12 @@
 
 .site-header-editorial .nav-links.nav-open {
   background: #111016;
-  border-bottom: 1px solid var(--hero-rule);
+  border-bottom: 1px solid var(--line);
 }
 
 @media (max-width: 900px) {
   .site-header.site-header-editorial {
-    height: 72px;
+    height: var(--header-h);
   }
 
   .hero-editorial-grid {
@@ -209,7 +204,7 @@
 
 @media (max-width: 600px) {
   .site-header.site-header-editorial {
-    height: 66px;
+    height: var(--header-h);
     padding-inline: 18px;
   }
 

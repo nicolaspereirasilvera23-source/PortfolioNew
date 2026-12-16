@@ -1,6 +1,5 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, MessageCircle, X } from 'lucide-react';
-import './hero-editorial.css';
 import { Folder } from './components/Folder.jsx';
 import { featuredProjects, secondaryProjects } from './projects.js';
 
@@ -91,6 +90,35 @@ function HeroPortrait() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef(null);
+  const menuToggleRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const closeMenu = () => {
+      setMenuOpen(false);
+      menuToggleRef.current?.focus();
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') closeMenu();
+    };
+
+    const handlePointerDown = (event) => {
+      const target = event.target;
+      if (navRef.current?.contains(target) || menuToggleRef.current?.contains(target)) return;
+      closeMenu();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [menuOpen]);
 
   return (
     <>
@@ -100,8 +128,9 @@ function App() {
           <span className="wordmark-mark">NP</span>
           <span>Nicolás Pereira</span>
         </a>
-        <nav className={menuOpen ? 'nav-links nav-open' : 'nav-links'} aria-label="Navegación principal">
+        <nav ref={navRef} className={menuOpen ? 'nav-links nav-open' : 'nav-links'} aria-label="Navegación principal">
           {[
+            ['Inicio', '#inicio'],
             ['Proyectos', '#proyectos'],
             ['Enfoque', '#enfoque'],
             ['Trayectoria', '#trayectoria'],
@@ -115,6 +144,7 @@ function App() {
           Hablemos <ArrowUpRight size={15} />
         </a>
         <button
+          ref={menuToggleRef}
           className="menu-button"
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
