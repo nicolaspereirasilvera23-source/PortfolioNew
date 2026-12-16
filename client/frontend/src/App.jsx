@@ -1,8 +1,8 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, MessageCircle, X } from 'lucide-react';
 import './hero-editorial.css';
 import { Folder } from './components/Folder.jsx';
-import { projects } from './projects.js';
+import { featuredProjects, secondaryProjects } from './projects.js';
 
 const MAILTO_URL = 'mailto:nicolas.psilvera@gmail.com?subject=Contacto%20desde%20el%20portfolio';
 const GMAIL_COMPOSE_URL = 'https://mail.google.com/mail/?view=cm&fs=1&to=nicolas.psilvera%40gmail.com&su=Contacto%20desde%20el%20portfolio';
@@ -11,31 +11,8 @@ const WHATSAPP_DISPLAY = '+598 97 977 644';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/nicolas-psilvera';
 const GITHUB_URL = 'https://github.com/nicolaspereirasilvera23-source';
 
-const LogoLoop = lazy(() => import('./components/LogoLoop.jsx').then(module => ({ default: module.LogoLoop })));
 const Lanyard = lazy(() => import('./components/Lanyard.jsx').then(module => ({ default: module.Lanyard })));
 const FluxLines = lazy(() => import('./components/FluxLines.jsx').then(module => ({ default: module.FluxLines })));
-
-const tech = [
-  { name: 'TypeScript', slug: 'typescript' }, { name: 'React', slug: 'react' },
-  { name: 'Next.js', slug: 'nextdotjs' }, { name: 'NestJS', slug: 'nestjs' },
-  { name: 'Node.js', slug: 'nodedotjs' }, { name: 'Express', slug: 'express' },
-  { name: 'HTML', slug: 'html5' }, { name: 'CSS', slug: 'css3' }, { name: 'JavaScript', slug: 'javascript' },
-  { name: 'Go', slug: 'go' },
-  { name: 'Python', slug: 'python' }, { name: 'Tailwind CSS', slug: 'tailwindcss' },
-  { name: 'PostgreSQL', slug: 'postgresql' }, { name: 'Supabase', slug: 'supabase' },
-  { name: 'Resend', slug: 'resend' }, { name: 'Cloudinary', slug: 'cloudinary' },
-  { name: 'Vercel', slug: 'vercel' },
-];
-
-const FEATURED_NAMES = new Set([
-  'Museo Ezequiel Zamora',
-  'Assistance System SVC',
-  'Bot de consulta de carnés SENade',
-  'QRLY',
-]);
-
-const featuredProjects = projects.filter(project => FEATURED_NAMES.has(project.name));
-const secondaryProjects = projects.filter(project => !FEATURED_NAMES.has(project.name));
 
 const APPROACH_PILLARS = [
   {
@@ -100,30 +77,6 @@ function ProjectFolder({ project }) {
         </div>
       )}
     </article>
-  );
-}
-
-function StackMarquee({ logos }) {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    if (!ref.current || visible) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setVisible(true); observer.disconnect(); }
-    }, { rootMargin: '120px' });
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [visible]);
-  return (
-    <div ref={ref} className="logo-loop-slot">
-      {visible ? (
-        <Suspense fallback={<p className="stack-loading">Cargando tecnologías…</p>}>
-          <LogoLoop logos={logos} />
-        </Suspense>
-      ) : (
-        <p className="stack-loading" aria-hidden="true">STACK · {logos.length} TECNOLOGÍAS</p>
-      )}
-    </div>
   );
 }
 
@@ -345,7 +298,6 @@ function App() {
               <h3>Tecnologías y herramientas</h3>
               <span>CONTEXTO DE PROYECTOS REALES</span>
             </div>
-            <StackMarquee logos={tech} />
             <div className="stack-groups">
               <div><span>01 / BACKEND</span><p>NestJS · Node.js · Go · Python · REST APIs</p></div>
               <div><span>02 / FRONTEND</span><p>React · Next.js · TypeScript · Tailwind CSS · HTML & CSS</p></div>

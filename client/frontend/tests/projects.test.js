@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getProjectsByGroup, projects } from '../src/projects.js';
+import { featuredProjects, getProjectsByGroup, projects, secondaryProjects } from '../src/projects.js';
 
 const byName = name => projects.find(project => project.name === name);
 test('cada ficha tiene descripción, objetivo/contribución, stack y enlace válido', () => {
@@ -45,5 +45,45 @@ test('museo incluye alcance completo y branch administrativo', () => {
   assert.match(museum.detail, /panel y backend/i);
   assert.match(museum.detail, /rama dashboard/i);
   assert.ok(museum.stack.includes('Go') && museum.stack.includes('Resend'));
+});
+test('los destacados derivan de featuredRank en el orden aprobado', () => {
+  assert.deepEqual(featuredProjects.map(project => project.name), [
+    'Museo Ezequiel Zamora',
+    'Assistance System SVC',
+    'Bot de consulta de carnés SENade',
+    'QRLY',
+  ]);
+  assert.deepEqual(featuredProjects.map(project => project.featuredRank), [1, 2, 3, 4]);
+});
+test('los tiers cubren los nueve proyectos sin solapamientos ni duplicados', () => {
+  assert.equal(featuredProjects.length, 4);
+  assert.equal(secondaryProjects.length, 5);
+  const tierNames = [...featuredProjects, ...secondaryProjects].map(project => project.name);
+  assert.equal(tierNames.length, projects.length);
+  assert.equal(new Set(tierNames).size, projects.length);
+  assert.ok(secondaryProjects.every(project => project.featuredRank === undefined));
+});
+test('los tiers preservan el orden original y los grupos 3/5/1', () => {
+  assert.deepEqual(projects.map(project => project.name), [
+    'Qubik Timer',
+    'NEZT',
+    'Bot de consulta de carnés SENade',
+    'Museo Ezequiel Zamora',
+    'Suárez Vóley',
+    'LS Acondicionadores',
+    'Telegram Lead Bot',
+    'Assistance System SVC',
+    'QRLY',
+  ]);
+  assert.deepEqual(secondaryProjects.map(project => project.name), [
+    'Qubik Timer',
+    'NEZT',
+    'Suárez Vóley',
+    'LS Acondicionadores',
+    'Telegram Lead Bot',
+  ]);
+  assert.equal(getProjectsByGroup('trabajos').length, 3);
+  assert.equal(getProjectsByGroup('propios').length, 5);
+  assert.equal(getProjectsByGroup('colaboraciones').length, 1);
 });
 
