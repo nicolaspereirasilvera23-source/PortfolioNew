@@ -8,11 +8,11 @@ web
 
 ## Stack
 
-User approved a migration to React and Tailwind CSS when needed; Vite is selected for a static build that fits the existing Vercel hosting setup.
+React 19 + Vite 7 + Tailwind CSS v4 in JavaScript/JSX (ESM), built as a static site for the existing Vercel hosting. The governing specification is `SDD/change.md`; this file is a derived contract and must not contradict it.
 
 ## Users
 
-Primary audiences are inferred from the portfolio’s content and current request: recruiters evaluating Nicolás Pereira for software development roles, and prospective freelance clients assessing his work.
+Primary audiences are recruiters evaluating Nicolás Pereira for software development roles, and prospective freelance clients assessing his work.
 
 ## Product Purpose
 
@@ -24,30 +24,30 @@ The portfolio presents a developer who starts from real operational problems and
 
 ## Operating Context
 
-Visitors browse a public, Spanish-language portfolio from desktop or mobile, review project details and live demos or repositories, then reach out by email or the contact form.
+Visitors browse a public, Spanish-language portfolio from desktop or mobile, review project details and live demos or repositories, then reach out through a `mailto:` email link or a social channel. There is no contact form and no contact API.
 
 ## Capabilities and Constraints
 
-- Sections include an introduction, about, projects, technology stack, experience, education, and contact.
+- Sections include an introduction, projects, working approach, trajectory, about (with a compact technology list), and contact.
 - Project information and outbound links must remain factual and point to the existing demos and repositories.
-- The portfolio uses a NestJS API for contact messages and Resend for email delivery; the current frontend defaults to a local API URL unless configured.
-- The current hosting target is Vercel and the frontend must produce a static deployable build.
+- Contact uses `mailto:` as the primary email path, plus LinkedIn, GitHub, and WhatsApp. No form, API, or email service is part of the product.
+- The hosting target is Vercel and the frontend must produce a static deployable build.
 - Accessibility expectations include responsive behavior, usable keyboard navigation, and reduced-motion support for animation.
 
 ## Brand Commitments
 
 - The portfolio belongs to Nicolás Pereira, based in Montevideo, Uruguay.
 - Existing copy is Spanish and uses a direct, conversational voice.
-- Preserve the supplied portrait at `client/frontend/assets/yop.jpg` and favicon at `client/frontend/assets/favicon.svg`.
-- The user explicitly requested ReactBits Logo Loop for technologies, Lanyard to present the portrait in a large centered hero, Flux Lines as the site background, and Folder for projects.
+- Preserve the supplied portrait at `client/frontend/public/assets/yop.jpg` and favicon at `client/frontend/public/assets/favicon.svg`.
+- The user explicitly requested Lanyard to present the portrait in a large centered hero, Flux Lines as the site background, and Folder for projects. The technology marquee was dropped.
 
 ## Evidence on Hand
 
-- Project descriptions, experience, education, skills, and contact details are maintained in `client/frontend/src/App.jsx`.
-- The current project set includes a collaborative open source project (Qubik Timer), the NEZT startup site, a sports team document validation automation, three freelance deliveries (Museo Ezequiel Zamora, Suárez Vóley, LS Acondicionadores), and three portfolio projects (Telegram Lead Bot, Assistance System, QRLY).
-- Live demos are linked for Qubik Timer, NEZT, the document validation bot, the museum, Suárez Vóley, and LS Acondicionadores.
-- Repository links exist for Telegram Lead Bot, Assistance System, and QRLY.
+- Project data, including featured ranking, lives in `client/frontend/src/projects.js`; presentation lives in `client/frontend/src/App.jsx`.
+- The project set includes a collaborative open source project (Qubik Timer), the NEZT startup site, a sports document validation automation (SENade), three freelance deliveries (Museo Ezequiel Zamora, Suárez Vóley, LS Acondicionadores), and three portfolio projects (Telegram Lead Bot, Assistance System, QRLY).
+- All nine projects have repository links; live demos are linked where a public demo exists.
 - Portrait and favicon assets are available locally. No testimonials or quantitative outcome claims are provided.
+- The SENade duration result is inconsistent across sources (`~2 min` vs `~20 min`) and stays unpublished until the owner confirms it.
 
 ## Product Principles
 
