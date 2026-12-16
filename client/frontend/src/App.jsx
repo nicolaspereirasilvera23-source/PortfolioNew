@@ -137,7 +137,9 @@ function App() {
             </span>
           </div>
 
-          <div className="hero-editorial-grid">
+          <div className="hero-editorial-stage">
+            <p className="hero-background-name" aria-hidden="true">{PROFILE.heroDisplayName}</p>
+            <HeroPortrait />
             <div className="hero-editorial-copy">
               <p className="hero-role-kicker">{PROFILE.role}</p>
               <h1>{PROFILE.heroTitle[0]} <em>{PROFILE.heroTitle[1]}</em></h1>
@@ -153,8 +155,6 @@ function App() {
                 </a>
               </div>
             </div>
-
-            <HeroPortrait />
           </div>
         </section>
 

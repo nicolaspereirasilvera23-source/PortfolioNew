@@ -6,6 +6,7 @@ export const PROFILE = {
   location: 'Montevideo, Uruguay',
   summary: 'Desarrollo aplicaciones web, sistemas de gestión y automatizaciones para negocios, organizaciones y equipos.',
   philosophy: 'Entender el problema y el contexto primero; luego diseñar y construir soluciones útiles, mantenibles y adecuadas a las necesidades reales.',
+  heroDisplayName: 'Nicolás Pereira',
   heroTitle: ['Desarrollo soluciones digitales', 'para problemas reales.'],
   aboutLead: ['Me interesa el momento en que una tarea cotidiana se convierte en', 'una buena solución.'],
   aboutSummary: 'Soy desarrollador de software autodidacta en Montevideo, Uruguay, con interés en ingeniería de software, arquitectura, calidad y desarrollo full stack.',

@@ -4,7 +4,7 @@
 @import "./hero-editorial.css";
 
 /* Tokens and reset */
-:root{font-family:Manrope,system-ui,sans-serif;color:#f1eee9;background:#09090d;font-synthesis:none;text-rendering:optimizeLegibility;font-optical-sizing:auto;font-weight:400;--ink:#09090d;--paper:#f1eee9;--muted:#a29ca9;--line:rgba(241,238,233,.16);--violet:#a98bff;--pink:#fa79bd;--mono:"DM Mono",monospace;--header-h:82px;scroll-behavior:smooth}
+:root{font-family:Manrope,system-ui,sans-serif;color:#241e2c;background:#f2ede4;font-synthesis:none;text-rendering:optimizeLegibility;font-optical-sizing:auto;font-weight:400;--ink:#f2ede4;--paper:#241e2c;--muted:#6d6673;--line:rgba(45,34,58,.18);--violet:#7554ae;--pink:#a77795;--surface:#f8f5ee;--mono:"DM Mono",monospace;--header-h:82px;scroll-behavior:smooth}
 @media(max-width:900px){:root{--header-h:72px}}
 @media(max-width:600px){:root{--header-h:66px}}
 *{box-sizing:border-box}html{scroll-padding-top:calc(var(--header-h) + 16px)}body{margin:0;min-width:320px;background:var(--ink);color:var(--paper);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}::selection{background:var(--violet);color:var(--ink)}#root{isolation:isolate;position:relative;z-index:1}.site-header,main,footer{width:min(1440px,100% - 96px);margin-inline:auto}.site-header{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:20}.wordmark{display:inline-flex;align-items:center;gap:11px;font-size:13px;font-weight:700;letter-spacing:-.03em}.wordmark-mark{height:28px;width:28px;border:1px solid rgba(169,139,255,.6);color:var(--violet);display:grid;place-items:center;font:500 10px var(--mono);letter-spacing:-.08em}.nav-links{display:flex;align-items:center;gap:34px}.nav-links a,.header-contact{font:11px var(--mono);color:#c4bfca;transition:color .2s}.nav-links a:hover,.header-contact:hover{color:var(--violet)}.header-contact{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:11px 14px;color:var(--paper)}.menu-button{display:none;background:none;border:0;color:var(--paper)}.hero-section{min-height:calc(100svh - var(--header-h));position:relative;padding:27px 0 56px;border-bottom:1px solid var(--line);display:flex;flex-direction:column}.section-kicker{font:9px var(--mono);letter-spacing:.13em;color:#aaa4b1;display:flex;justify-content:space-between;gap:12px}.status-dot{width:7px;height:7px;border-radius:50%;background:#8bffa6;box-shadow:0 0 12px #8bffa6;display:inline-block;margin:0 7px 0 1px}.overline{font:9px var(--mono);letter-spacing:.12em;color:#aaa4b1}.overline span{color:var(--violet);padding:0 7px}.projects-heading h2,.journey-grid>h2,.contact-body h2{font-size:clamp(66px,9.2vw,138px);line-height:.91;letter-spacing:-.09em;font-weight:500;margin:30px 0 28px}.projects-heading em,.journey-grid em,.contact-body em{font-style:normal;color:var(--violet)}.hero-actions{display:flex;align-items:center;gap:28px;margin-top:34px}.button-primary{display:inline-flex;align-items:center;gap:23px;padding:15px 19px;background:var(--paper);color:var(--ink);font-size:12px;font-weight:700;transition:transform .25s,background .25s}.button-primary:hover{transform:translateY(-3px);background:var(--violet)}.text-link,.arrow-link{display:inline-flex;align-items:center;gap:9px;font-size:12px;color:var(--paper)}.text-link:hover,.arrow-link:hover{color:var(--violet)}.portrait-wrap{height:min(69vh,680px);min-height:480px;position:relative;display:grid;place-items:center}.lanyard-root{width:100%;height:100%;min-height:0;position:absolute;inset:0}.lanyard-root canvas{outline:none}.lanyard-fallback{width:min(360px,72%);height:min(470px,70%);position:absolute;top:17%;left:50%;transform:translateX(-50%);object-fit:cover;object-position:center 30%;border-radius:16px;border:1px solid rgba(255,255,255,.25);box-shadow:0 20px 100px #a98bff30}
@@ -561,5 +561,153 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--violet);outline-off
 @media (max-width: 600px) {
   .project-type {
     font-size: 8px;
+  }
+}
+
+/* Warm paper surfaces and restrained violet accents preserve the portfolio's editorial identity. */
+body {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.site-header:not(.site-header-editorial) {
+  background: rgba(242, 237, 228, 0.9);
+}
+
+.nav-links a,
+.header-contact {
+  color: #504957;
+}
+
+.wordmark-mark {
+  border-color: rgba(117, 84, 174, 0.55);
+}
+
+.section-kicker,
+.overline,
+.projects-heading > p,
+.services-heading > p,
+.project-type,
+.project-count,
+.project-group-heading span,
+.stack-groups span,
+.education-line span,
+.contact-bottom,
+footer,
+.projects-note {
+  color: #625b68;
+}
+
+.manifesto-body,
+.approach-heading > p,
+.approach-pillar p,
+.timeline article div > p:last-child,
+.service-card p,
+.project-description {
+  color: #5d5663;
+}
+
+.service-card,
+.project-group .projects-list .project-entry,
+.contact-path-card {
+  background: var(--surface);
+}
+
+.service-card h3,
+.project-name,
+.project-group-heading h3,
+.approach-pillar h3,
+.timeline h3,
+.contact-path-card h3 {
+  color: var(--paper);
+}
+
+.service-examples,
+.project-card-stack,
+.contact-path-card p {
+  color: #6d6673;
+}
+
+.project-entry {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.project-entry.is-open,
+.project-details-panel {
+  background: #eee8df;
+}
+
+.project-count,
+.project-thumb .project-status {
+  color: #362b42;
+  background: #f8f5ee;
+}
+
+.project-thumb {
+  background: #e7e0d4;
+}
+
+.project-thumb.has-multiple {
+  background: #d8cde0;
+}
+
+.project-thumb.has-multiple .project-thumb-shot {
+  background: #f8f5ee;
+}
+
+.project-details-copy,
+.project-details-copy section > p:not(.project-detail-label),
+.project-details-aside,
+.project-details-aside a,
+.project-details-aside p {
+  color: #403847;
+}
+
+.stack-groups p,
+.education-line p,
+.timeline time {
+  color: #625b68;
+}
+
+.project-card-stack span {
+  color: #5f5665;
+  border-color: rgba(45, 34, 58, 0.2);
+}
+
+.project-details-copy .project-detail-label,
+.project-details-aside .project-detail-label {
+  color: #7554ae;
+}
+
+.approach-pillar {
+  background: transparent;
+}
+
+.contact-path-card {
+  border-color: rgba(45, 34, 58, 0.18);
+}
+
+.contact-path-card .arrow-link,
+.contact-channels-row a {
+  color: #51435f;
+}
+
+.contact-channels-row a {
+  border-color: rgba(45, 34, 58, 0.2);
+}
+
+.contact-channels-row a:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+.flux-background {
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 600px) {
+  .nav-links.nav-open {
+    background: var(--surface);
   }
 }
